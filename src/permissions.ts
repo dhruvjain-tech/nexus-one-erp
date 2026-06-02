@@ -1,0 +1,96 @@
+import { ERPRole } from "./roles";
+
+export enum ERPPermission {
+  // Navigation & Modules
+  ACCESS_LAUNCHPAD = "ACCESS_LAUNCHPAD",
+  ACCESS_FINANCE_MODULE = "ACCESS_FINANCE_MODULE",
+  ACCESS_ANALYTICS = "ACCESS_ANALYTICS",
+  ACCESS_AUDIT_LOGS = "ACCESS_AUDIT_LOGS",
+  ACCESS_USER_MGMT = "ACCESS_USER_MGMT",
+
+  // Finance Subsections
+  ACCESS_LEDGER = "ACCESS_LEDGER",
+  ACCESS_JOURNAL = "ACCESS_JOURNAL",
+  ACCESS_PAYABLES = "ACCESS_PAYABLES",
+  ACCESS_RECEIVABLES = "ACCESS_RECEIVABLES",
+
+  // Account Ledger Operations
+  CREATE_ACCOUNT = "CREATE_ACCOUNT",
+  EDIT_ACCOUNT = "EDIT_ACCOUNT",
+  ARCHIVE_ACCOUNT = "ARCHIVE_ACCOUNT",
+
+  // Journal Entry Operations
+  CREATE_JOURNAL = "CREATE_JOURNAL",
+  EDIT_JOURNAL = "EDIT_JOURNAL",
+  APPROVE_JOURNAL = "APPROVE_JOURNAL",
+
+  // Generic Operations
+  CREATE_RECORD = "CREATE_RECORD",
+  EDIT_RECORD = "EDIT_RECORD",
+  DELETE_RECORD = "DELETE_RECORD",
+
+  // Special Full Override
+  FULL_ACCESS = "FULL_ACCESS"
+}
+
+export const ROLE_PERMISSIONS: Record<ERPRole, ERPPermission[]> = {
+  [ERPRole.SYS_CEO]: [
+    ERPPermission.FULL_ACCESS,
+    ERPPermission.ACCESS_LAUNCHPAD,
+    ERPPermission.ACCESS_FINANCE_MODULE,
+    ERPPermission.ACCESS_ANALYTICS,
+    ERPPermission.ACCESS_AUDIT_LOGS,
+    ERPPermission.ACCESS_USER_MGMT,
+    ERPPermission.ACCESS_LEDGER,
+    ERPPermission.ACCESS_JOURNAL,
+    ERPPermission.ACCESS_PAYABLES,
+    ERPPermission.ACCESS_RECEIVABLES,
+    ERPPermission.CREATE_ACCOUNT,
+    ERPPermission.EDIT_ACCOUNT,
+    ERPPermission.ARCHIVE_ACCOUNT,
+    ERPPermission.CREATE_JOURNAL,
+    ERPPermission.EDIT_JOURNAL,
+    ERPPermission.APPROVE_JOURNAL,
+    ERPPermission.CREATE_RECORD,
+    ERPPermission.EDIT_RECORD,
+    ERPPermission.DELETE_RECORD
+  ],
+  [ERPRole.CFO]: [
+    ERPPermission.ACCESS_LAUNCHPAD,
+    ERPPermission.ACCESS_FINANCE_MODULE,
+    ERPPermission.ACCESS_ANALYTICS,
+    ERPPermission.ACCESS_LEDGER,
+    ERPPermission.ACCESS_JOURNAL,
+    ERPPermission.ACCESS_PAYABLES,
+    ERPPermission.ACCESS_RECEIVABLES,
+    ERPPermission.CREATE_ACCOUNT,
+    ERPPermission.EDIT_ACCOUNT,
+    ERPPermission.CREATE_JOURNAL,
+    ERPPermission.EDIT_JOURNAL,
+    ERPPermission.APPROVE_JOURNAL,
+    ERPPermission.CREATE_RECORD,
+    ERPPermission.EDIT_RECORD
+  ],
+  [ERPRole.ACCOUNTANT]: [
+    ERPPermission.ACCESS_LAUNCHPAD,
+    ERPPermission.ACCESS_FINANCE_MODULE,
+    ERPPermission.ACCESS_LEDGER,
+    ERPPermission.ACCESS_JOURNAL,
+    ERPPermission.ACCESS_PAYABLES,
+    ERPPermission.ACCESS_RECEIVABLES,
+    ERPPermission.CREATE_JOURNAL,
+    ERPPermission.EDIT_JOURNAL,
+    ERPPermission.CREATE_RECORD,
+    ERPPermission.EDIT_RECORD
+  ],
+  [ERPRole.AUDITOR]: [
+    ERPPermission.ACCESS_LAUNCHPAD,
+    ERPPermission.ACCESS_FINANCE_MODULE,
+    ERPPermission.ACCESS_ANALYTICS,
+    ERPPermission.ACCESS_AUDIT_LOGS,
+    ERPPermission.ACCESS_LEDGER,
+    ERPPermission.ACCESS_JOURNAL,
+    ERPPermission.ACCESS_PAYABLES,
+    ERPPermission.ACCESS_RECEIVABLES
+  ]
+};
